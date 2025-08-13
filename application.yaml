@@ -10,9 +10,13 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/DAWS-82S/eks-cluster-argocd.git
+    repoURL: https://github.com/DAWS-82S/mysql-argocd.git
     targetRevision: main   # or a tag/commit hash
-    path: sc        # folder in repo with Kubernetes YAMLs
+    path: .       # folder in repo with Kubernetes YAMLs
+    helm:
+      releaseName: mysql
+      valueFiles:
+      - values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: argocd
